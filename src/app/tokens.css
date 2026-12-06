@@ -1,0 +1,105 @@
+@theme static {
+  /* Only the tokens below exist as colour utilities (no framework palette). */
+  --color-*: initial;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+  --color-paper: oklch(95.8% 0.024 90);
+  --color-paper-2: oklch(92.6% 0.030 90);
+  --color-paper-3: oklch(89% 0.034 90);
+  /* Paper with no opacity: the header's background at rest over the home hero. */
+  --color-paper-clear: oklch(95.8% 0.024 90 / 0);
+  /* The anatomy spotlight: the section's paper laid over the figure, except around the chosen point. */
+  --color-veil: oklch(92.6% 0.030 90 / 0.55);
+  --color-veil-clear: oklch(92.6% 0.030 90 / 0);
+  /* Category accents: the coloured rules under each product in the client's product row. */
+  --color-cat-leaf: oklch(55% 0.12 145);
+  --color-cat-sun: oklch(72% 0.13 85);
+  --color-cat-sea: oklch(52% 0.1 240);
+  --color-cat-soil: oklch(50% 0.07 55);
+  --color-cat-teal: oklch(55% 0.08 195);
+  --color-cat-plum: oklch(48% 0.1 330);
+  /* The cream the product renders were shot on (sampled), so a packshot and its panel meet without an edge. */
+  --color-packshot: oklch(99.3% 0.024 104);
+  --color-ink: oklch(23% 0.050 152);
+  --color-ink-2: oklch(33% 0.048 150);
+  --color-muted: oklch(46% 0.034 142);
+  --color-rule: oklch(83% 0.024 112);
+  --color-rule-2: oklch(68% 0.042 138);
+  /* Accent anchored to the brand primary (.hallmark/brand-spec.md), Garden's other tokens kept. */
+  --color-accent: oklch(48% 0.133 150);
+  --color-accent-deep: oklch(42% 0.118 150);
+  --color-accent-2: oklch(86% 0.075 128);
+  --color-accent-ink: oklch(97% 0.015 95);
+  --color-focus: oklch(48% 0.133 150);
+  --color-scrim: oklch(23% 0.050 152 / 0.62);
+  /* The hero's scrims: deepest at the base under the head, clear across the middle of the photograph. */
+  --color-scrim-deep: oklch(23% 0.050 152 / 0.84);
+  --color-scrim-clear: oklch(23% 0.050 152 / 0);
+  /* The header's hairline while it sits over the hero photograph. */
+  --color-rule-photo: oklch(97% 0.015 95 / 0.28);
+  /* Error text on the green ink band, where --color-error is too dark. */
+  --color-error-2: oklch(82% 0.090 25);
+  /* Faces are self-hosted by next/font (src/app/fonts.ts), which sets these variables. */
+  --font-display: var(--font-vollkorn), ui-serif, Georgia, serif;
+  --font-body: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-newsreader), ui-serif, Georgia, serif;
+  --radius-card: 4px;
+  --radius-pill: 999px;
+  --shadow-card: none;
+  --tracking-display: -0.012em;
+}
+:root {
+  color-scheme: light;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1440px;
+  --header-h: 72px;
+  /* The phone contact bar (src/components/chrome/ContactBar.tsx); none on wide screens. */
+  --contact-bar-h: 0px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --tint-moss: oklch(48% 0.133 150 / 0.11);
+  /* Garden's clay band, re-pigmented with the brand's wheat gold (footer ring, hue 90). */
+  --tint-wheat: oklch(51% 0.080 90 / 0.14);
+  --rule-hair: 1px;
+  --display-weight: 600;
+}
+@media (max-width: 60rem) { :root { --header-h: 64px; --contact-bar-h: calc(64px + env(safe-area-inset-bottom)); --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }

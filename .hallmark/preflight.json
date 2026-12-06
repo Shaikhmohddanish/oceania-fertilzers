@@ -1,0 +1,17 @@
+{
+  "scanned": "2026-12-06",
+  "findings": {
+    "design_md": "none",
+    "brand": "Oceania Fertilizers (real brand): no live site to fetch; derived from the client's own skeleton and concept images (.hallmark/brand-spec.md)",
+    "fonts": "none (scaffold Geist removed)",
+    "palette": "none",
+    "motion": "none",
+    "spacing": "Tailwind 4 default 4px scale",
+    "framework": "Next.js 16.5 App Router, Tailwind CSS 4.3 (src/app/globals.css @import \"tailwindcss\")",
+    "product": "not software: nothing to capture",
+    "signal_8_inspo": "absent",
+    "signal_9_together": "absent"
+  },
+  "preserve": ["Tailwind 4 entry stylesheet", "client skeleton section order and heading wording"],
+  "introduce": ["Garden theme tokens with the brand primary as accent", "gates", "hero discipline", "slots"]
+}

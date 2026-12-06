@@ -1,0 +1,15 @@
+# Only what the build needs goes into the image's build context.
+node_modules
+.next
+coverage
+test-results
+playwright-report
+.hallmark
+tests
+docs
+*.log
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
