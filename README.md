@@ -41,8 +41,14 @@ any Node host. Set `SITE_ENV=production` and `SITE_URL` (the public origin)
 point canonicals, the sitemap and share images at localhost. The form
 secrets (`GOOGLE_*`, `SMTP_*`, `ENQUIRY_TO`) are read at runtime.
 
-**Vercel.** Import the repository with `web` as the root directory, add the
-variables above (build and runtime), deploy.
+**Vercel.** Import the repository (root directory `web`, unless the
+repository holds only the site). `SITE_URL` is optional there: without it
+the build uses the project's production domain, which Vercel provides as
+`VERCEL_PROJECT_PRODUCTION_URL` (its custom domain once one is added). Add
+the form secrets under Settings, Environment Variables, or every form will
+report that it could not send. For a password-protected client preview that
+shows the sample content, also set `SITE_ENV=review`, `REVIEW_USER` and
+`REVIEW_PASSWORD`, then redeploy.
 
 **Docker** (any host). `output: "standalone"` builds a self-contained
 server:

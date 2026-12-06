@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 
 const buildSiteEnv = process.env.SITE_ENV ?? "production";
 
+// The public origin for canonical links, the sitemap and share images. SITE_URL
+// wins; on Vercel it falls back to the project's production domain (its custom
+// domain once one is added), which Vercel sets at build time. Anywhere else it
+// stays empty, and a production build stops (src/app/robots.ts).
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const buildSiteUrl = process.env.SITE_URL || (vercelDomain ? `https://${vercelDomain}` : "");
+
 // Mirrors showSamples() in src/lib/env.ts. When samples are hidden the sample
 // module is swapped for an empty one, so its data and images never enter the
 // build output at all (not merely unrendered).
@@ -28,8 +35,8 @@ const nextConfig: NextConfig = {
   // Baked at build time: the runtime cannot change which environment a build serves.
   env: {
     BUILD_SITE_ENV: buildSiteEnv,
-    // Empty when unset: development falls back to localhost, a production build stops (src/app/robots.ts).
-    BUILD_SITE_URL: process.env.SITE_URL ?? "",
+    // Empty when unknown: development falls back to localhost, a production build stops.
+    BUILD_SITE_URL: buildSiteUrl,
   },
   turbopack: {
     root: __dirname,
